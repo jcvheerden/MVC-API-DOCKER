@@ -1,0 +1,52 @@
+﻿@model IEnumerable<MVC.Models.ExchangeRecord>
+
+@{
+    ViewData["Title"] = "Currency Dashboard";
+}
+
+<div class="text-center">
+    <h1 class="display-4">Currency Dashboard</h1>
+</div>
+
+<div class="row mt-4">
+    <div class="col-md-7">
+        <h3>Saved Exchange Records</h3>
+        
+        <a asp-action="Create" class="btn btn-success mb-3">Add New Record</a>
+        
+        <table class="table table-bordered table-striped">
+            <thead class="table-dark">
+                <tr>
+                    <th>ID</th>
+                    <th>Base</th>
+                    <th>Target</th>
+                    <th>Rate</th>
+                    <th>Actions</th>
+                </tr>
+            </thead>
+            <tbody>
+                @if (Model != null && Model.Any())
+                {
+                    foreach (var item in Model)
+                    {
+                        <tr>
+                            <td>@item.Id</td>
+                            <td>@item.BaseCurrency</td>
+                            <td>@item.TargetCurrency</td>
+                            <td>@item.Rate</td>
+                            <td>
+                                 <a asp-action="Delete" asp-route-id="@item.Id" class="btn btn-sm btn-outline-danger">Delete</a>
+                            </td>
+                        </tr>
+                    }
+                }
+                else
+                {
+                    <tr>
+                        <td colspan="5" class="text-center">No records found.</td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+</div>

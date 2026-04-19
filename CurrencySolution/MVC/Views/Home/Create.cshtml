@@ -1,0 +1,37 @@
+@model MVC.Models.ExchangeRecord
+
+@{
+    ViewData["Title"] = "Add Exchange Record";
+}
+
+<div class="row mt-4">
+    <div class="col-md-6 offset-md-3">
+        <div class="card shadow-sm">
+            <div class="card-body">
+                <h2 class="card-title text-center">Add New Exchange Record</h2>
+                <hr />
+                <form asp-action="Create" method="post">
+                    <div class="form-group mb-3">
+                        <label asp-for="BaseCurrency" class="control-label fw-bold">Base Currency (e.g., USD)</label>
+                        <input asp-for="BaseCurrency" class="form-control" required placeholder="USD" />
+                    </div>
+                    
+                    <div class="form-group mb-3">
+                        <label asp-for="TargetCurrency" class="control-label fw-bold">Target Currency (e.g., ZAR)</label>
+                        <input asp-for="TargetCurrency" class="form-control" required placeholder="ZAR" />
+                    </div>
+                    
+                    <div class="form-group mb-3">
+                        <label asp-for="Rate" class="control-label fw-bold">Exchange Rate</label>
+                        <input asp-for="Rate" type="number" step="any" class="form-control" required placeholder="18.50" />
+                    </div>
+                    
+                    <div class="form-group mt-4 text-center">
+                        <input type="submit" value="Save Record" class="btn btn-success px-4" />
+                        <a asp-action="Index" class="btn btn-secondary ms-2 px-4">Cancel</a>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
